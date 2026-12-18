@@ -49,6 +49,65 @@ def process_data(data):
 
     return records
 
+def clean_data(records):
+    """Clean and normalize publication data before CSV export."""
+    cleaned_records = []
+    seen_ids = set()
+
+    for record in records:
+        publication_id = (record.get("id") or "").strip()
+        title = " ".join((record.get("title") or "").split())
+
+        # Skip invalid and duplicate publications
+        if not publication_id or not title or title.lower() == "unknown title":
+            continue
+
+        if publication_id in seen_ids:
+            continue
+
+        seen_ids.add(publication_id)
+
+        # Normalize publication year
+        try:
+            year = int(record.get("year"))
+            if year < 1000 or year > 9999:
+                year = None
+        except (TypeError, ValueError):
+            year = None
+
+        # Normalize citation count
+        try:
+            citations = int(record.get("citations"))
+            if citations < 0:
+                citations = None
+        except (TypeError, ValueError):
+            citations = None
+
+        # Normalize text fields
+        language = (record.get("language") or "").strip().lower()
+        doi = (record.get("doi") or "").strip()
+
+        authors = [
+            name.strip()
+            for name in (record.get("authors") or [])
+            if isinstance(name, str) and name.strip()
+        ]
+
+        cleaned_record = {
+            "id": publication_id,
+            "title": title,
+            "year": year,
+            "language": language or "unknown",
+            "citations": citations,
+            "doi": doi,
+            "authors": "; ".join(authors)
+        }
+
+        cleaned_records.append(cleaned_record)
+
+    return cleaned_records
+
+
 
 def display_results(results):
     """Display publications in a readable format."""
