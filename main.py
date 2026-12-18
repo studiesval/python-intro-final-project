@@ -170,7 +170,8 @@ def show_menu():
     print("2. Filter publications by year")
     print("3. Filter publications by language")
     print("4. Show 10 most cited publications")
-    print("5. Exit")
+    print("5. Export cleaned publications to CSV")
+    print("6. Exit")
 
 
 def main():
@@ -191,7 +192,7 @@ def main():
     while True:
         show_menu()
 
-        choice = input("\nSelect an option (1-5): ").strip()
+        choice = input("\nSelect an option (1-6): ").strip()
 
         if choice == "1":
             keyword = input("Enter a keyword: ").strip().lower()
@@ -246,12 +247,31 @@ def main():
 
             display_results(results[:10])
 
+        
+        
         elif choice == "5":
+            cleaned_records = clean_data(records)
+
+            if not cleaned_records:
+                print("No valid publications available for export.")
+                continue
+
+            try:
+                filename = export_to_csv(cleaned_records)
+                print(f"\nSuccessfully exported {len(cleaned_records)} publications.")
+                print(f"File saved as: {filename}")
+
+            except OSError as e:
+                print(f"Error exporting CSV: {e}")
+
+        
+        
+        elif choice == "6":
             print("Thank you for using the Research Explorer.")
             break
 
         else:
-            print("Invalid option. Please select a number from 1 to 5.")
+            print("Invalid option. Please select a number from 1 to 6.")
 
 
 if __name__ == "__main__":
