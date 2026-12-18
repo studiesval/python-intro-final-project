@@ -3,3 +3,8 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .env
+# Ignore generated CSV exports
+publications_*.csv
+
+# Keep the sample dataset
+!publications_20261218_162059.csv
