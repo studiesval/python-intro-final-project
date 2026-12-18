@@ -1,3 +1,6 @@
+import csv
+from datetime import datetime
+
 import requests
 
 API_URL = "https://api.openalex.org/works"
@@ -106,6 +109,33 @@ def clean_data(records):
         cleaned_records.append(cleaned_record)
 
     return cleaned_records
+
+def export_to_csv(records, filename=None):
+    """Export cleaned publication data to a CSV file."""
+
+    if not records:
+        return None
+
+    if filename is None:
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        filename = f"publications_{timestamp}.csv"
+
+    fieldnames = [
+        "id",
+        "title",
+        "year",
+        "language",
+        "citations",
+        "doi",
+        "authors"
+    ]
+
+    with open(filename, "w", newline="", encoding="utf-8-sig") as file:
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(records)
+
+    return filename
 
 
 
