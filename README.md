@@ -294,7 +294,9 @@ through OpenAlex.
 
 ## Video Demonstration
 
-Video link to be added after recording.
+[Watch the final project demonstration on YouTube](https://youtu.be/blUbbTsYxvc)
+
+
 
 ## Author
 
